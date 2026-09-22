@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --font-heading: "Lora", "Georgia", serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --color-ivory: #fbf8f2;
+  --color-cream: #f3ede1;
+  --color-cream-dark: #ece3d3;
+  --color-sage-50: #f2f5ef;
+  --color-sage-100: #e2e9dc;
+  --color-sage-200: #c7d5be;
+  --color-sage-400: #93a986;
+  --color-sage-500: #74905f;
+  --color-sage-600: #5f7a4d;
+  --color-sage-700: #4c6340;
+  --color-graphite-900: #2a2925;
+  --color-graphite-700: #47453e;
+  --color-graphite-500: #706c62;
+  --color-clay-300: #e8d9c8;
+
+  --shadow-soft: 0 8px 30px -12px rgb(42 41 37 / 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  background-color: var(--color-ivory);
+  color: var(--color-graphite-900);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--color-sage-200);
+  color: var(--color-graphite-900);
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+/* Visible, calm focus ring for keyboard navigation */
+:focus-visible {
+  outline: 2px solid var(--color-sage-600);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--color-graphite-900);
+  color: var(--color-ivory);
+  padding: 0.75rem 1.25rem;
+  border-radius: 0 0 0.5rem 0;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s ease-out both;
+}
