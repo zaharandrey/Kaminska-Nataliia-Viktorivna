@@ -45,11 +45,6 @@ export default function Hero() {
               Дізнатися більше
             </a>
           </div>
-
-          <p className="mt-8 text-sm text-graphite-500">
-            Центр надання соціальних послуг та соціальної інтеграції дітей та
-            осіб з інвалідністю
-          </p>
         </div>
 
         <div className="relative animate-fade-up [animation-delay:150ms]">
