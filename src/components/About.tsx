@@ -1,14 +1,30 @@
 import { useReveal } from "../hooks/useReveal";
 
 const FACTS = [
-  { label: "Освіта", value: "[Додати інформацію про освіту]" },
-  { label: "Професійний досвід", value: "[Додати професійний стаж]" },
+  {
+    label: "Медична освіта",
+    values: [
+      "Медичний університет імені М. І. Пирогова, м. Вінниця",
+      "Кваліфікація: спеціаліст. Після інтернатури — лікар-лаборант",
+    ],
+  },
+  {
+    label: "Психологічна освіта (друга)",
+    values: ["Білоцерківський інститут неперервної професійної освіти"],
+  },
   {
     label: "Місце роботи",
-    value:
+    values: [
       "Центр надання соціальних послуг та соціальної інтеграції дітей та осіб з інвалідністю",
+      "Індивідуальна психологічна практика",
+    ],
   },
-  { label: "Напрям роботи", value: "[Додати інформацію про напрям роботи]" },
+  {
+    label: "Напрям роботи",
+    values: [
+      "За потреби — когнітивно-поведінкова терапія (КПТ) та інші психологічні методи",
+    ],
+  },
 ];
 
 export default function About() {
@@ -28,14 +44,18 @@ export default function About() {
             Кілька слів про мою роботу
           </h2>
 
-          <div className="mt-8 space-y-4 rounded-2xl bg-cream p-6">
+          <dl className="mt-8 space-y-4 rounded-2xl bg-cream p-6">
             {FACTS.map((fact) => (
               <div key={fact.label} className="flex flex-col gap-0.5">
                 <dt className="text-sm font-medium text-sage-700">{fact.label}</dt>
-                <dd className="text-[15px] leading-relaxed text-graphite-700">{fact.value}</dd>
+                {fact.values.map((value) => (
+                  <dd key={value} className="text-[15px] leading-relaxed text-graphite-700">
+                    {value}
+                  </dd>
+                ))}
               </div>
             ))}
-          </div>
+          </dl>
         </div>
 
         <div className="space-y-6 text-base leading-relaxed text-graphite-700 sm:text-lg">
